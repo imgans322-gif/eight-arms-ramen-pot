@@ -187,8 +187,8 @@ def lerp_color(c1, c2, t):
 # ---------------------------------------------------------------- palette
 
 INK = (58, 32, 40)            # warm plum-brown outline
-WALL_TOP = (16, 52, 54)       # deep teal
-WALL_BOT = (46, 62, 54)       # warm brown
+WALL_TOP = (13, 56, 64)       # deep teal
+WALL_BOT = (22, 68, 66)       # teal, warmed by the glow
 GLOW = (255, 176, 84)
 NOREN = (27, 78, 96)
 NOREN_D = (20, 60, 76)
@@ -248,8 +248,8 @@ def sparkle(cv, cx, cy, r, color=(255, 226, 140), alpha=255):
 
 
 def lantern(cv, cx, cy, rx, ry):
-    for i in range(7, 0, -1):                      # halo
-        cv.ellipse(cx, cy, rx + i * 17, ry + i * 17, GLOW, 13)
+    for i in range(14, 0, -1):                     # halo
+        cv.ellipse(cx, cy, rx + i * 8.5, ry + i * 8.5, GLOW, 7)
     cv.line((cx, 0), (cx, cy - ry - 12), 5, INK)
     cv.ellipse(cx, cy, rx, ry, LANTERN, outline=INK, ow=5)
     cv.ellipse(cx, cy, rx * 0.62, ry * 0.8, LANTERN_HI, 150)
@@ -360,8 +360,8 @@ def draw(cv):
         cv.span(y * SS + 1, 0, W, c)
     for x in range(64, SIZE, 128):                            # wall panels
         cv.line((x, 96), (x, 706), 4, (0, 0, 0), 46)
-    for i in range(24, 0, -1):                                # hero glow
-        cv.ellipse(512, 440, 70 + i * 23, 62 + i * 20, GLOW, 6)
+    for i in range(44, 0, -1):                                # hero glow
+        cv.ellipse(512, 440, 70 + i * 12.5, 62 + i * 11, GLOW, 3)
 
     # ---- noren curtain
     cv.rect(0, 0, SIZE, 14, WOOD_D)
@@ -536,10 +536,11 @@ def draw(cv):
                 7, 7, NOODLE)
 
     # ladle: handle from hand into broth, cup half-submerged
-    cv.line((326, 470), (252, 550), 14, (196, 140, 84), outline=INK, ow=4)
-    cv.ellipse(240, 560, 34, 19, STEEL, outline=INK, ow=5)
-    cv.ellipse(240, 555, 25, 12, BROTH)
-    cv.circle(232, 552, 7, (255, 214, 130))
+    cv.line((326, 470), (242, 556), 14, (196, 140, 84), outline=INK, ow=4)
+    cv.ellipse(230, 566, 34, 19, STEEL, outline=INK, ow=5)
+    cv.ellipse(230, 561, 25, 12, BROTH)
+    cv.circle(222, 558, 7, (255, 214, 130))
+    cv.ellipse(216, 572, 12, 5, WHITE, 90)  # steel highlight
     tip(cv, 326, 470, 20)
 
     # chopsticks + lifted noodle arc
@@ -577,24 +578,24 @@ def draw(cv):
     tip(cv, 820, 258, 18)
 
     # gyoza pan on the counter (arm 5)
-    cv.ellipse(168, 738, 108, 18, (0, 0, 0), 70)
-    cv.line((252, 722), (300, 714), 17, INK, outline=INK, ow=3)
-    cv.ellipse(168, 722, 96, 34, (40, 40, 48), outline=INK, ow=6)
-    cv.ellipse(168, 718, 82, 27, (66, 62, 66))
-    for gx, gy in ((118, 716), (168, 726), (216, 714), (144, 704), (196, 704)):
+    cv.ellipse(154, 748, 108, 18, (0, 0, 0), 70)
+    cv.line((238, 732), (284, 724), 17, INK, outline=INK, ow=3)
+    cv.ellipse(154, 732, 96, 34, (40, 40, 48), outline=INK, ow=6)
+    cv.ellipse(154, 728, 82, 27, (66, 62, 66))
+    for gx, gy in ((104, 726), (154, 736), (202, 724), (130, 714), (182, 714)):
         cv.poly(arc_pts(gx, gy, 24, 15, 180, 360, 18) + [(gx + 24, gy)],
                 (250, 220, 170), outline=INK, ow=4)
         for k in range(4):
             cv.circle(gx - 15 + k * 10, gy - 13 + abs(k - 1.5) * 3, 5,
                       (226, 178, 116))
     # one gyoza flipping in the air
-    cv.path(arc_pts(168, 716, 82, 46, 200, 340), 6, 6, CREAM, 190)
-    cv.poly(arc_pts(150, 684, 30, 19, 160, 370, 18) + [(178, 698)],
+    cv.path(arc_pts(154, 726, 82, 46, 200, 340), 6, 6, CREAM, 190)
+    cv.poly(arc_pts(136, 692, 30, 19, 160, 370, 18) + [(164, 706)],
             (252, 226, 178), outline=INK, ow=4)
     for k in range(4):
-        cv.circle(130 + k * 12, 672 + abs(k - 1.5) * 4, 5, (226, 178, 116))
-    sparkle(cv, 216, 664, 11)
-    tip(cv, 282, 716, 18)
+        cv.circle(116 + k * 12, 680 + abs(k - 1.5) * 4, 5, (226, 178, 116))
+    sparkle(cv, 204, 672, 11)
+    tip(cv, 266, 726, 18)
     sparkle(cv, 96, 652, 12)
     steam(cv, 210, 700, height=64, width=11, alpha=100, sway=16, phase=2.0)
 
